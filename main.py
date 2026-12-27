@@ -3,7 +3,8 @@
 The sign begs, warmly and without blame, for the one rescue every
 shared kitchen needs: a finished lunch collected before its beeping
 becomes a floor-wide announcement. Writes the single line to
-/output/entry.txt, the path the grader reads.
+/output/entry.txt, the path the grader reads, with no trailing
+newline so the gate sees exactly one line.
 """
 
 from pathlib import Path
@@ -26,6 +27,7 @@ def main() -> None:
     check(LINE)
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
+    # Exactly one line, no trailing newline.
     out.write_text(LINE, encoding="utf-8")
     print(f"{len(LINE)} chars: {LINE}")
 
